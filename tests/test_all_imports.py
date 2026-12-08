@@ -10,9 +10,14 @@ libdir, = [d for d in sys.path if d.endswith('site-packages')]
 
 print(libdir)
 
-packages = sorted(re.sub('[.-].*$', '', name)
-                  for name in os.listdir(libdir,)
-                  if not (name.endswith("-info") or name.endswith(".egg") or name.endswith(".pth") or name.startswith("_") or name.endswith(".txt") or name == 'libpython.py'))
+with open("_test_all_imports_excludes") as f:
+    exclude_patterns = [line.strip() for line in f if line]
+
+exclude_matchers = [re.compile(pat).search for pat in exclude_patterns]
+
+packages = sorted({re.sub('[.-].*$', '', name)
+                   for name in os.listdir(libdir,)
+                   if not any(matcher(name) for matcher in exclude_matchers)})
 
 failures = []
 

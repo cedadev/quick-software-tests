@@ -1,0 +1,8 @@
+-info$
+\.egg$
+\.pth$
+^_
+\.txt$
+^libpython\.py$
+^gdb_libpython\.py$
+^itables_for_dash$
