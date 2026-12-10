@@ -23,10 +23,10 @@ def do_plot(fname):
     mesh = gv.Transform.from_unstructured(sample.lons, sample.lats, data=sample.data)
 
     # Plot the unstructured mesh.
-    plotter = gv.GeoPlotter()
+    plotter = gv.GeoPlotter(off_screen=True)
     sargs = {"title": f"{sample.name} / {sample.units}", "shadow": True}
     cmap = mpl.colormaps.get_cmap("Spectral").resampled(lutsize=9)
-    plotter.add_mesh(mesh, cmap=cmap, scalar_bar_args=sargs)
+    plotter.add_mesh(mesh, cmap=cmap, scalar_bar_args=sargs, lighting=False)
     plotter.add_coastlines()
     plotter.add_axes()
     plotter.add_text(
