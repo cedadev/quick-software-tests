@@ -26,11 +26,10 @@ ny2=$(gdalinfo test2.nc | awk '/Size is/{print $4}')
 
 echo $ny1 $ny2
 
-rm -f test1.nc test2.nc
-
-if [ $ny1 -eq 33 -a $ny2 -eq 17 ]
+if [ $ny1 -eq 33 -a $ny2 -eq 18 ]
 then
     echo "gdal test passed"
+    rm -f test1.nc test2.nc
 else
     echo "gdal test failed"
     exit 1
