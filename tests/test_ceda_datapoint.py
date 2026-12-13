@@ -14,7 +14,10 @@ search = client.search(collections=["cmip6"],
                        max_items=10)
 #search.display_cloud_assets()
 cluster = search.collect_cloud_assets()
-product = cluster["CMIP6.ScenarioMIP.MOHC.UKESM1-0-LL.ssp119.r1i1p1f2.Amon.psl.gn.v20190830-reference_file"]
+
+product = cluster.products[0]
+#product = cluster["CMIP6.ScenarioMIP.MOHC.UKESM1-0-LL.ssp119.r1i1p1f2.Amon.psl.gn.v20190830-reference_file"]
+
 ds = product.open_dataset()
 psl = ds["psl"]
 val = psl[1,2,3].to_numpy().item()
