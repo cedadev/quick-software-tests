@@ -7,3 +7,4 @@
 ^gdb_libpython\.py$
 ^itables_for_dash$
 ^opencv_python
+^package_readme
